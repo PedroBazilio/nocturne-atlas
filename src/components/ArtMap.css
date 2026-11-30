@@ -1,0 +1,293 @@
+.map-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-canvas);
+}
+
+.map-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Override MapLibre attribution to stay quiet and on-palette */
+.maplibregl-ctrl-attrib {
+  background: oklch(0.16 0.009 68 / 0.78) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  border-top-left-radius: 6px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--text-secondary) !important;
+}
+
+/* Miniature Framed Artwork City Pin */
+.city-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--dur-fast) var(--ease-out-quart), opacity var(--dur-fast) var(--ease-out-quart);
+  z-index: 1;
+}
+
+.city-pin:hover {
+  transform: translate3d(0, -3px, 0) scale(1.04);
+  z-index: 10;
+}
+
+.city-pin.is-selected {
+  transform: translate3d(0, -4px, 0) scale(1.06);
+  z-index: 20;
+}
+
+.city-pin.is-dimmed {
+  opacity: 0.38;
+}
+
+.city-pin-frame {
+  position: relative;
+  width: 48px;
+  height: 56px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-pin);
+  transition: border-color var(--dur-fast) var(--ease-out-quart), box-shadow var(--dur-fast) var(--ease-out-quart);
+}
+
+.city-pin:hover .city-pin-frame {
+  border-color: var(--text-secondary);
+}
+
+.city-pin.is-selected .city-pin-frame {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-pin);
+}
+
+.city-pin-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--bg-surface-2);
+}
+
+.city-pin-count {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.city-pin.is-selected .city-pin-count {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.city-pin-label {
+  margin-top: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: oklch(0.155 0.009 68 / 0.92);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px oklch(0.06 0.008 68 / 0.6);
+}
+
+.city-pin.is-selected .city-pin-label {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* Compact Brass Node Pin (used when neighboring city frames would collide at low zoom) */
+.city-node-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 2px solid var(--bg-surface);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-pin);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out-quart);
+  z-index: 2;
+}
+
+.city-node-pin:hover {
+  transform: scale(1.25);
+  z-index: 15;
+}
+
+.city-node-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out-quart);
+  box-shadow: var(--shadow-floating);
+}
+
+.city-node-pin:hover .city-node-tooltip,
+.city-node-pin:focus-visible .city-node-tooltip {
+  opacity: 1;
+}
+
+/* Museum Pin (appears on city zoom) */
+.museum-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: var(--shadow-pin);
+  transition: transform var(--dur-fast) var(--ease-out-quart), border-color var(--dur-fast) var(--ease-out-quart), background-color var(--dur-fast) var(--ease-out-quart);
+}
+
+.museum-pin:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: var(--accent);
+  background: var(--bg-surface-2);
+}
+
+.museum-pin.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.museum-pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.museum-pin.is-active .museum-pin-dot {
+  background: var(--accent-ink);
+}
+
+.museum-pin-count {
+  font-size: 11px;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bottom-left Map Controls */
+.map-controls {
+  position: absolute;
+  left: 16px;
+  bottom: 24px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-control-group {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-floating);
+  overflow: hidden;
+}
+
+.map-ctrl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart);
+}
+
+.map-ctrl-btn + .map-ctrl-btn {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.map-ctrl-btn:hover {
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+}
+
+.map-ctrl-btn:active {
+  background: var(--bg-surface-3);
+}
+
+.map-zoom-hint {
+  position: absolute;
+  left: 60px;
+  bottom: 24px;
+  z-index: 10;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  box-shadow: var(--shadow-floating);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .map-controls {
+    bottom: 16px;
+    left: 12px;
+  }
+
+  .map-zoom-hint {
+    display: none;
+  }
+}
